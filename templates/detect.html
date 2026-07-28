@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Start Detection - Yoga Pose Detection{% endblock %}
+
+{% block content %}
+<div id="toast-container" class="toast-container"></div>
+
+<section class="detect-section">
+    <div class="detect-section__header">
+        <span class="page-hero__eyebrow">Live Session</span>
+        <h1>Deteksi Pose Real-time</h1>
+        <p>Posisikan seluruh tubuh Anda agar terlihat jelas di kamera, lalu lakukan pose yoga.</p>
+    </div>
+
+
+    <div class="detect-layout">
+        <div class="video-frame">
+            <img src="{{ url_for('video_feed') }}" alt="Live camera feed" id="video-feed">
+            <div class="video-overlay">
+                <span class="video-status">● Live</span>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <!-- Pose Terdeteksi -->
+            <div class="pose-name-box">
+                <span class="label">Pose Terdeteksi</span>
+                <h2 id="pose-name">Cobra</h2>
+            </div>
+
+            <!-- Confidence Score -->
+            <div class="confidence-box">
+                <span class="label">Confidence Score</span>
+                <div class="progress-track">
+                    <div id="confidence-bar" class="progress-fill" style="width: 60%;"></div>
+                </div>
+                <span id="confidence-text">60%</span>
+            </div>
+        </div>
+
+        <!-- Tombol Stop Deteksi -->
+        <div class="detect-actions">
+            <a href="{{ url_for('home') }}" class="btn-pill btn-pill--full btn-pill--stop">
+                ⏹ Stop Deteksi
+            </a>
+        </div>
+    </div>
+
+    <!-- Daftar Pose yang Didukung -->
+    <div class="detect-pose-list">
+        <span class="detect-pose-list__label">Pose yang Didukung</span>
+        <div class="detect-pose-list__items">
+            <span>Mountain</span>
+            <span>Downward Dog</span>
+            <span>Warrior I</span>
+            <span>Warrior II</span>
+            <span>Tree</span>
+            <span>Triangle</span>
+            <span>Child's</span>
+            <span>Cobra</span>
+            <span>Bridge</span>
+        </div>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/detection.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Home - Yoga Pose Detection{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <img src="{{ url_for('static', filename='images/hero.png') }}" alt="Orang melakukan pose yoga">
+    <div class="hero-card__scrim"></div>
+
+    <div class="hero-card__text">
+        <h1>Find Your<br>Inner Balance<br>with AI</h1>
+        <p>Latihan yoga dengan koreksi postur real-time, dipandu oleh
+           deteksi 33 titik tubuh dan 9 pose yang sudah dilatih sistem.</p>
+        <div class="hero-card__actions">
+            <a href="{{ url_for('detect') }}" class="btn-pill">Mulai Deteksi</a>
+            <a href="{{ url_for('about') }}" class="btn-ghost">Pelajari Sistem</a>
+        </div>
+    </div>
+
+    <div class="hero-card__widget">
+        <span class="hero-card__widget-label">Live session</span>
+        <strong class="hero-card__widget-value">9 pose siap dideteksi</strong>
+    </div>
+
+    <div class="hero-card__badge">
+        <span class="hero-card__badge-number">33</span>
+        <span class="hero-card__badge-label">Titik landmark<br>tubuh terdeteksi</span>
+    </div>
+</section>
+
+<section class="trust-strip">
+    <span class="trust-strip__label">Dibangun dengan</span>
+    <div class="trust-strip__items">
+        <span>MediaPipe</span>
+        <span>OpenCV</span>
+        <span>scikit-learn</span>
+        <span>Flask</span>
+    </div>
+</section>
+
+<section class="benefits-section">
+    <div class="benefits-section__header">
+        <span class="page-hero__eyebrow">Kenapa Sistem Ini</span>
+        <h2>Manfaat Latihan dengan<br>Koreksi Otomatis</h2>
+    </div>
+    <div class="benefits-grid">
+        <div class="benefit-card">
+            <div class="benefit-card__image benefit-card__image--1"></div>
+            <span class="benefit-card__tag">Real-time</span>
+            <h3>Deteksi Instan</h3>
+        </div>
+        <div class="benefit-card">
+            <div class="benefit-card__image benefit-card__image--2"></div>
+            <span class="benefit-card__tag">Personal</span>
+            <h3>Koreksi Spesifik</h3>
+        </div>
+        <div class="benefit-card benefit-card--wide">
+            <div class="benefit-card__image benefit-card__image--3"></div>
+            <span class="benefit-card__tag">Mandiri</span>
+            <h3>Latihan Tanpa Instruktur</h3>
+            <a href="{{ url_for('detect') }}" class="btn-pill btn-pill--light">Coba Sekarang</a>
+        </div>
+    </div>
+</section>
+
+<section class="pose-section">
+    <div class="pose-section__header">
+        <span class="page-hero__eyebrow">Katalog Pose</span>
+        <h2>Pose yang Didukung untuk Semua Level</h2>
+        <p>Sembilan pose dasar dengan aturan koreksi masing-masing.</p>
+    </div>
+    <div class="pose-grid">
+        <!-- Baris 1 -->
+        <div class="pose-card">
+            <img src="{{ url_for('static', filename='images/mountain_pose.png') }}" alt="Mountain Pose" class="pose-card__image">
+            <h3>Mountain Pose</h3>
+            <p>Postur berdiri netral, titik awal semua pose.</p>
+        </div>
+        <div class="pose-card">
+            <img src="{{ url_for('static', filename='images/downdog_pose.png') }}" alt="Downward Dog" class="pose-card__image">
+            <h3>Downward Dog</h3>
+            <p>Peregangan tubuh membentuk huruf V terbalik.</p>
+        </div>
+        <div class="pose-card">
+            <img src="{{ url_for('static', filename='images/warrior1_pose.png') }}" alt="Warrior I" class="pose-card__image">
+            <h3>Warrior I</h3>
+            <p>Lutut depan menekuk, lengan lurus ke atas.</p>
+        </div>
+        
+        <!-- Baris 2 -->
+        <div class="pose-card">
+            <img src="{{ url_for('static', filename='images/warrior2_pose.png') }}" alt="Warrior II" class="pose-card__image">
+            <h3>Warrior II</h3>
+            <p>Kaki depan kuat, lengan terentang lurus.</p>
+        </div>
+        <div class="pose-card">
+            <img src="{{ url_for('static', filename='images/tree_pose.png') }}" alt="Tree Pose" class="pose-card__image">
+            <h3>Tree Pose</h3>
+            <p>Keseimbangan satu kaki, fokus kestabilan lutut.</p>
+        </div>
+        <div class="pose-card">
+            <img src="{{ url_for('static', filename='images/triangle_pose.png') }}" alt="Triangle Pose" class="pose-card__image">
+            <h3>Triangle Pose</h3>
+            <p>Peregangan menyamping, kaki dan lengan lurus.</p>
+        </div>
+        
+        <!-- Baris 3 -->
+        <div class="pose-card">
+            <img src="{{ url_for('static', filename='images/child_pose.png') }}" alt="Child's Pose" class="pose-card__image">
+            <h3>Child's Pose</h3>
+            <p>Pose istirahat, pinggul mendekati tumit.</p>
+        </div>
+        <div class="pose-card">
+            <img src="{{ url_for('static', filename='images/cobra_pose.png') }}" alt="Cobra Pose" class="pose-card__image">
+            <h3>Cobra Pose</h3>
+            <p>Melengkungkan punggung sambil tengkurap.</p>
+        </div>
+        <div class="pose-card">
+            <img src="{{ url_for('static', filename='images/bridge_pose.png') }}" alt="Bridge Pose" class="pose-card__image">
+            <h3>Bridge Pose</h3>
+            <p>Mengangkat pinggul, lutut ditekuk.</p>
+        </div>
+    </div>
+</section>
+
+<section class="stats-bar">
+    <div class="stats-bar__item">
+        <strong>9</strong>
+        <span>Pose terdukung</span>
+    </div>
+    <div class="stats-bar__item">
+        <strong>33</strong>
+        <span>Titik landmark</span>
+    </div>
+    <div class="stats-bar__item">
+        <strong>94%</strong>
+        <span>Rata-rata akurasi</span>
+    </div>
+</section>
+
+<section class="faq-section">
+    <span class="page-hero__eyebrow">Sebelum Mulai</span>
+    <h2>Pertanyaan Umum</h2>
+    <div class="faq-list">
+        <details class="faq-item" open>
+            <summary>Apakah video webcam saya disimpan?<span class="faq-icon"></span></summary>
+            <p>Tidak. Semua pemrosesan dilakukan langsung di perangkat Anda selama sesi berjalan, tanpa disimpan ke server.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Seberapa akurat sistem mendeteksi pose saya?<span class="faq-icon"></span></summary>
+            <p>Akurasi bergantung pada pencahayaan dan posisi kamera. Pastikan seluruh tubuh terlihat jelas dalam frame.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Apakah saya perlu login untuk menggunakan aplikasi ini?<span class="faq-icon"></span></summary>
+            <p>Tidak, aplikasi ini dapat langsung digunakan tanpa akun.</p>
+        </details>
+    </div>
+</section>
+{% endblock %}

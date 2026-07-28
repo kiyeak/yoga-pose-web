@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Result - Yoga Pose Detection{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--compact">
+    <span class="page-hero__eyebrow">Ringkasan Sesi</span>
+    <h1>Hasil Sesi Latihan Anda</h1>
+</section>
+
+{% if session_data %}
+<section class="result-stats">
+    <div class="result-stat-card">
+        <span class="label">Pose Terakhir Terdeteksi</span>
+        <h2>{{ session_data.last_pose | capitalize }}</h2>
+    </div>
+    <div class="result-stat-card">
+        <span class="label">Confidence Score</span>
+        <h2>{{ session_data.confidence }}%</h2>
+    </div>
+    <div class="result-stat-card">
+        <span class="label">Jumlah Koreksi Diberikan</span>
+        <h2>{{ session_data.total_corrections }}</h2>
+    </div>
+</section>
+<div class="result-cta">
+    <a href="{{ url_for('detect') }}" class="btn-pill">Latihan Lagi →</a>
+</div>
+{% else %}
+<section class="result-empty">
+    <p>Belum ada data sesi. Silakan mulai deteksi terlebih dahulu.</p>
+    <a href="{{ url_for('detect') }}" class="btn-pill">Mulai Deteksi →</a>
+</section>
+{% endif %}
+{% endblock %}

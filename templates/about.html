@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}About - Yoga Pose Detection{% endblock %}
+
+{% block content %}
+<!-- Hero About -->
+<section class="about-hero">
+    <div class="about-hero__content">
+        <span class="page-hero__eyebrow">Tentang Proyek</span>
+        <h1>Menggabungkan Computer Vision<br>dan Yoga dalam Satu Sistem</h1>
+    </div>
+</section>
+
+<!-- Statistik About -->
+<section class="about-stats">
+    <div class="about-stats__item">
+        <strong>9</strong>
+        <span>Pose Yoga</span>
+    </div>
+    <div class="about-stats__item">
+        <strong>33</strong>
+        <span>Landmark Tubuh</span>
+    </div>
+    <div class="about-stats__item">
+        <strong>Real-time</strong>
+        <span>Deteksi Instan</span>
+    </div>
+</section>
+
+<!-- Teknologi -->
+<section class="tech-section">
+    <div class="tech-section__header">
+        <span class="page-hero__eyebrow">Teknologi</span>
+        <h2>Teknologi yang Digunakan</h2>
+        <p>Kombinasi tools terbaik untuk deteksi pose yang akurat.</p>
+    </div>
+    <div class="feature-list feature-list--grid">
+        <div class="feature-item">
+            <div class="feature-icon feature-icon--lavender">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <div>
+                <h3>MediaPipe</h3>
+                <p>Deteksi 33 landmark tubuh secara real-time dengan akurasi tinggi.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon feature-icon--sage">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+            </div>
+            <div>
+                <h3>scikit-learn (KNN)</h3>
+                <p>Klasifikasi 9 jenis pose dari data landmark dengan algoritma K-Nearest Neighbors.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon feature-icon--dark">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18"/>
+                    <path d="M8 2v20"/>
+                    <path d="M16 2v20"/>
+                </svg>
+            </div>
+            <div>
+                <h3>OpenCV</h3>
+                <p>Pengolahan video dan encoding frame real-time untuk visualisasi.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon feature-icon--lavender">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+            </div>
+            <div>
+                <h3>Flask</h3>
+                <p>Backend web yang menghubungkan semua komponen dalam satu aplikasi.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Alur Kerja -->
+<section class="process-section">
+    <div class="process-section__header">
+        <span class="page-hero__eyebrow">Alur Kerja</span>
+        <h2>Cara Kerja Sistem</h2>
+        <p>Lima langkah sederhana dari kamera ke koreksi pose.</p>
+    </div>
+    <div class="process-list">
+        <div class="process-step">
+            <span class="process-step__index">01</span>
+            <div>
+                <h4>Tangkap Video</h4>
+                <p>Webcam menangkap video pengguna secara langsung di browser.</p>
+            </div>
+        </div>
+        <div class="process-step">
+            <span class="process-step__index">02</span>
+            <div>
+                <h4>Deteksi Landmark</h4>
+                <p>MediaPipe mendeteksi 33 titik landmark tubuh dari tiap frame video.</p>
+            </div>
+        </div>
+        <div class="process-step">
+            <span class="process-step__index">03</span>
+            <div>
+                <h4>Klasifikasi Pose</h4>
+                <p>Model KNN menebak jenis pose dari susunan landmark yang terdeteksi.</p>
+            </div>
+        </div>
+        <div class="process-step">
+            <span class="process-step__index">04</span>
+            <div>
+                <h4>Analisis Koreksi</h4>
+                <p>Sistem menghitung sudut sendi dan membandingkannya dengan sudut ideal.</p>
+            </div>
+        </div>
+        <div class="process-step">
+            <span class="process-step__index">05</span>
+            <div>
+                <h4>Tampilkan Hasil</h4>
+                <p>Nama pose, confidence score, dan koreksi ditampilkan secara real-time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
